@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pixverra — Get paid for verified work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1B2430;
+    --ink-2: #232E3D;
+    --paper: #ECE7DC;
+    --paper-2: #E2DCCC;
+    --line: rgba(236,231,220,0.14);
+    --line-light: rgba(27,36,48,0.14);
+    --brass: #C9A24B;
+    --brass-bright: #E0BE6C;
+    --sage: #4C7A6B;
+    --rust: #B15D3F;
+    --text-hi: #F3F0E6;
+    --text-lo: #A8B0BC;
+    --text-hi-l: #1B2430;
+    --text-lo-l: #5B6472;
+  }
+  [data-theme="dark"]{
+    --bg: var(--ink);
+    --bg-2: var(--ink-2);
+    --fg: var(--text-hi);
+    --fg-dim: var(--text-lo);
+    --border: var(--line);
+    --card: #202B39;
+  }
+  [data-theme="light"]{
+    --bg: var(--paper);
+    --bg-2: var(--paper-2);
+    --fg: var(--text-hi-l);
+    --fg-dim: var(--text-lo-l);
+    --border: var(--line-light);
+    --card: #F4F0E5;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'IBM Plex Sans', sans-serif;
+    transition:background .4s ease, color .4s ease;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Fraunces', serif;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:0.01em;}
+  .brand .mark{width:26px;height:26px;flex-shrink:0;}
+  .navlinks{display:flex;gap:32px;align-items:center;}
+  .navlinks a{font-size:14.5px;color:var(--fg-dim);text-decoration:none;transition:color .2s;}
+  .navlinks a:hover{color:var(--fg);}
+  .theme-toggle{
+    border:1px solid var(--border);background:transparent;color:var(--fg-dim);
+    width:36px;height:36px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:.2s;
+  }
+  .theme-toggle:hover{border-color:var(--brass);color:var(--brass);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Sans';font-weight:500;font-size:14.5px;
+    padding:10px 20px;border-radius:7px;cursor:pointer;text-decoration:none;
+    border:1px solid transparent;transition:transform .15s ease, box-shadow .2s ease, opacity .2s;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--brass);color:#1B2430;font-weight:600;}
+  .btn-primary:hover{background:var(--brass-bright);box-shadow:0 8px 24px -8px rgba(201,162,75,0.5);}
+  .btn-ghost{border-color:var(--border);color:var(--fg);}
+  .btn-ghost:hover{border-color:var(--fg-dim);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 64px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono';font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--brass);border:1px solid color-mix(in srgb, var(--brass) 40%, transparent);
+    padding:6px 12px;border-radius:999px;margin-bottom:24px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:999px;background:var(--sage);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  h1{
+    font-size:clamp(38px,5vw,60px);line-height:1.04;font-weight:600;
+    margin:0 0 22px;letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic;color:var(--brass);font-weight:500;}
+  .hero p.lede{font-size:18px;line-height:1.6;color:var(--fg-dim);max-width:480px;margin:0 0 32px;}
+  .hero-cta{display:flex;gap:14px;margin-bottom:36px;}
+  .trust-row{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--fg-dim);}
+  .trust-row span{display:flex;align-items:center;gap:7px;}
+  .trust-row svg{width:15px;height:15px;color:var(--sage);flex-shrink:0;}
+
+  /* ---------- Seal (signature element) ---------- */
+  .seal-stage{
+    position:relative;background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:32px;
+  }
+  .ledger-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 0;border-bottom:1px dashed var(--border);
+    font-size:14px;
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row .label{color:var(--fg-dim);}
+  .ledger-row .amount{font-family:'IBM Plex Mono';font-weight:500;}
+  .seal-wrap{
+    position:absolute;top:20px;right:20px;width:96px;height:96px;
+  }
+  .seal{
+    width:100%;height:100%;
+    opacity:0;transform:scale(1.9) rotate(-18deg);
+    animation:stamp 3.6s cubic-bezier(.2,1.4,.4,1) infinite;
+  }
+  @keyframes stamp{
+    0%{opacity:0;transform:scale(1.9) rotate(-18deg);}
+    8%{opacity:1;transform:scale(0.94) rotate(-12deg);}
+    12%{transform:scale(1.05) rotate(-12deg);}
+    16%,78%{opacity:1;transform:scale(1) rotate(-12deg);}
+    88%{opacity:0;transform:scale(1) rotate(-12deg);}
+    100%{opacity:0;transform:scale(1.9) rotate(-18deg);}
+  }
+  .seal circle, .seal path, .seal text{stroke:var(--brass);}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono';font-size:11.5px;
+    padding:3px 9px;border-radius:5px;background:color-mix(in srgb, var(--sage) 16%, transparent);
+    color:var(--sage);
+  }
+  .status-pill.pending{background:color-mix(in srgb, var(--brass) 16%, transparent);color:var(--brass);}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0;border-top:1px solid var(--border);}
+  .section-head{max-width:600px;margin-bottom:56px;}
+  .kicker{font-family:'IBM Plex Mono';font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--brass);margin-bottom:14px;}
+  h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;margin:0 0 14px;letter-spacing:-0.01em;line-height:1.12;}
+  .section-head p{color:var(--fg-dim);font-size:16.5px;line-height:1.6;margin:0;}
+
+  /* how it works - real sequence, numbering justified */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .step{padding:0 20px 0 0;position:relative;}
+  .step:not(:last-child)::after{
+    content:'';position:absolute;top:20px;right:-2px;width:calc(100% - 40px);height:1px;
+    background:repeating-linear-gradient(90deg,var(--border) 0 6px,transparent 6px 12px);
+  }
+  .step-num{font-family:'IBM Plex Mono';font-size:13px;color:var(--brass);margin-bottom:16px;}
+  .step h3{font-size:17px;font-weight:600;margin:0 0 8px;font-family:'Fraunces';}
+  .step p{font-size:14.5px;color:var(--fg-dim);line-height:1.55;margin:0;}
+
+  /* two-column audience */
+  .audience{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .aud-card{
+    background:var(--card);border:1px solid var(--border);border-radius:14px;padding:36px;
+  }
+  .aud-card .kicker{margin-bottom:10px;}
+  .aud-card h3{font-family:'Fraunces';font-size:24px;font-weight:600;margin:0 0 14px;}
+  .aud-card ul{list-style:none;padding:0;margin:0 0 28px;}
+  .aud-card li{
+    display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14.5px;color:var(--fg-dim);
+  }
+  .aud-card li:last-child{border-bottom:none;}
+  .aud-card li svg{width:16px;height:16px;color:var(--sage);flex-shrink:0;margin-top:2px;}
+
+  /* pricing */
+  .pricing-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .price-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:32px;}
+  .price-card .amt{font-family:'Fraunces';font-size:44px;font-weight:600;margin:8px 0 4px;}
+  .price-card .amt span{font-size:16px;color:var(--fg-dim);font-family:'IBM Plex Sans';}
+  .price-card p.desc{color:var(--fg-dim);font-size:14px;margin:0 0 20px;line-height:1.55;}
+
+  footer{padding:56px 0;border-top:1px solid var(--border);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .mono{font-size:12.5px;color:var(--fg-dim);}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;row-gap:32px;}
+    .step:nth-child(2)::after{display:none;}
+    .audience,.pricing-row{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .seal, .eyebrow .dot{animation:none !important;}
+  }
+</style>
+</head>
+<body data-theme="dark">
+
+<nav>
+  <div class="wrap">
+    <div class="brand serif">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="var(--brass)" stroke-width="1.4"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="var(--brass)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Pixverra
+    </div>
+    <div class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#audience">For freelancers</a>
+      <a href="#pricing">Pricing</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+        <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="#start" class="btn btn-primary">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Funds held until work is verified</div>
+      <h1 class="serif">Every milestone, <em>verified</em>.<br>Every payout, guaranteed.</h1>
+      <p class="lede">Pixverra holds client funds in escrow per milestone, so freelancers know the money is real before they start — and clients only release it once the work checks out.</p>
+      <div class="hero-cta">
+        <a href="#start" class="btn btn-primary">Post a project</a>
+        <a href="#audience" class="btn btn-ghost">I'm a freelancer</a>
+      </div>
+      <div class="trust-row">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>Escrow held per milestone</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h.01M11 15h4"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>Direct-to-bank payout</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No payout until approved</span>
+      </div>
+    </div>
+
+    <div class="seal-stage">
+      <div class="seal-wrap">
+        <svg class="seal" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="42" stroke-width="2"/>
+          <circle cx="50" cy="50" r="34" stroke-width="1"/>
+          <path id="sealCircle" d="M50,14 a36,36 0 1,1 -0.1,0" fill="none"/>
+          <path d="M36 51l9 9 19-19" stroke="var(--brass)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="ledger-row">
+        <span class="label">Milestone 1 — Wireframes</span>
+        <span class="amount">$420.00</span>
+      </div>
+      <div class="ledger-row">
+        <span class="label">Milestone 2 — Visual design</span>
+        <span class="amount">$680.00</span>
+      </div>
+      <div class="ledger-row">
+        <span class="label">Milestone 3 — Handoff files</span>
+        <span class="amount">$300.00</span>
+      </div>
+      <div class="ledger-row" style="border:none;padding-top:20px;">
+        <span class="status-pill pending">● 2 of 3 verified</span>
+        <span class="amount serif" style="font-size:17px;">$1,400.00</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">The sequence</div>
+      <h2 class="serif">From brief to bank transfer</h2>
+      <p>Four steps, always in this order — funds move only after the previous one clears.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Scope milestones</h3>
+        <p>Client and freelancer agree on deliverables and a price for each milestone before work starts.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Client funds escrow</h3>
+        <p>Payment for the milestone is charged upfront and held by Pixverra — not the freelancer, not the client.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Work gets verified</h3>
+        <p>Client reviews the delivery and approves it, or opens a dispute if something's off.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Freelancer gets paid</h3>
+        <p>Approved funds transfer straight to the freelancer's connected bank account, minus the platform fee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="audience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Built for both sides</div>
+      <h2 class="serif">One ledger, two points of view</h2>
+    </div>
+    <div class="audience">
+      <div class="aud-card">
+        <div class="kicker">For freelancers</div>
+        <h3 class="serif">Work knowing the money's already there</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>See escrowed funds before you start a milestone</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Track every project's status on one dashboard</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Payouts land in your bank account, not a wallet</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Built-in dispute process if a client stalls approval</li>
+        </ul>
+        <a href="#start" class="btn btn-primary">Create freelancer profile</a>
+      </div>
+      <div class="aud-card">
+        <div class="kicker">For clients</div>
+        <h3 class="serif">Pay for outcomes, not promises</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Funds only release once you approve the milestone</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Break large projects into checkpoints you control</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>One place to message, review, and approve work</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Full history of every payment on the project</li>
+        </ul>
+        <a href="#start" class="btn btn-ghost">Post your first project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Simple, per milestone</div>
+      <h2 class="serif">One fee, paid once the work clears</h2>
+      <p>No monthly subscription. Pixverra takes a small cut only when a milestone is approved and paid out.</p>
+    </div>
+    <div class="pricing-row">
+      <div class="price-card">
+        <div class="kicker">Freelancers</div>
+        <div class="amt serif">5%<span>per released milestone</span></div>
+        <p class="desc">Deducted automatically when funds transfer to your bank account. No fee on milestones still in escrow.</p>
+      </div>
+      <div class="price-card">
+        <div class="kicker">Clients</div>
+        <div class="amt serif">2.9% + $0.30<span>payment processing</span></div>
+        <p class="desc">Standard card processing on the amount you fund into escrow. No markup from Pixverra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="text-align:center;">
+  <div class="wrap" style="max-width:640px;">
+    <h2 class="serif">Start your first milestone today</h2>
+    <p style="color:var(--fg-dim);font-size:16.5px;margin:0 0 32px;">Set up takes about five minutes. Payouts are held to a verified bank account.</p>
+    <div class="hero-cta" style="justify-content:center;">
+      <a href="#" class="btn btn-primary">Create an account</a>
+      <a href="#" class="btn btn-ghost">See a sample project</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand serif" style="font-size:16px;">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" width="20" height="20"><circle cx="12" cy="12" r="10" stroke="var(--brass)" stroke-width="1.4"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="var(--brass)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Pixverra
+    </div>
+    <span class="mono">Funds held in escrow by a licensed payment partner. Not a bank.</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const body = document.body;
+  const iconMoon = document.getElementById('iconMoon');
+  const sunPath = 'M12 4V2M12 22v-2M4.93 4.93L3.51 3.51M20.49 20.49l-1.42-1.42M4 12H2m20 0h-2M4.93 19.07l-1.42 1.42M20.49 3.51l-1.42 1.42M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z';
+  const moonPath = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
+  function applyIcon(theme){
+    iconMoon.innerHTML = theme === 'dark'
+      ? `<path d="${moonPath}"/>`
+      : `<path d="${sunPath}"/>`;
+  }
+  applyIcon('dark');
+  toggle.addEventListener('click', () => {
+    const next = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    body.setAttribute('data-theme', next);
+    applyIcon(next);
+  });
+</script>
+
+</body>
+</html>
